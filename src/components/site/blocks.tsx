@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { PRICING, usd } from "@/lib/rules";
 import { cn } from "@/lib/utils";
 import { Photo, type PhotoKey } from "./Photo";
 
@@ -86,4 +87,43 @@ export function FaqAccordion({ items }: { items: QA[] }) {
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("border-t-2 border-foreground bg-card p-6", className)}>{children}</div>;
+}
+
+/** Flat per-building benchmarking tiers, read from PRICING so every page shows the same prices. */
+export function PricingTiers({ className }: { className?: string }) {
+  return (
+    <div className={cn("grid gap-6 md:grid-cols-3", className)}>
+      {PRICING.tiers.map((t, i) => (
+        <div key={t.label} className={`rounded-xl p-8 text-center ${i === 0 ? "bg-primary text-primary-foreground" : "bg-card"}`}>
+          <p className="font-display text-lg font-bold">{t.label}</p>
+          <p className={`tnum mt-3 font-display text-6xl font-extrabold ${i === 0 ? "" : "text-primary"}`}>{usd(t.rate)}</p>
+          <p className={i === 0 ? "mt-2 text-primary-foreground/90" : "mt-2 text-muted-foreground"}>per building, per year</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Highlighted callout box (penalties, notes). */
+export function Callout({ title, children, tone = "warn" }: { title: string; children: ReactNode; tone?: "warn" | "info" }) {
+  return (
+    <aside className={cn("rounded-lg border-l-4 p-6 md:p-8", tone === "warn" ? "border-highlight bg-highlight-soft" : "border-teal bg-teal-soft")}>
+      <h2 className="text-2xl">{title}</h2>
+      <div className="mt-3 space-y-3 text-[17px]">{children}</div>
+    </aside>
+  );
+}
+
+/** Numbered three-step "How it works" list. */
+export function Steps({ steps }: { steps: ReactNode[] }) {
+  return (
+    <ol className="grid gap-6 md:grid-cols-3">
+      {steps.map((s, i) => (
+        <li key={i} className="border-t-4 border-primary pt-5">
+          <p className="tnum font-display text-4xl font-extrabold text-primary">{i + 1}</p>
+          <p className="mt-3">{s}</p>
+        </li>
+      ))}
+    </ol>
+  );
 }

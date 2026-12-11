@@ -22,7 +22,7 @@ export function QuickCheckForm() {
     let utm: Record<string, string> = {};
     try { utm = JSON.parse(sessionStorage.getItem(UTM_KEY) ?? "{}") ?? {}; } catch { /* ignore */ }
     const payload = {
-      ...f, role: "", phone: "", square_footage: "", tenants_pay_utilities: "", filed_before: "", dbids: "", notes: "",
+      ...f, city: "Detroit" as const, service: "Benchmarking filing" as const, role: "", phone: "", square_footage: "", tenants_pay_utilities: "", filed_before: "", dbids: "", notes: "",
       source_page: "/", utm_source: utm["utm_source"] ?? "", utm_medium: utm["utm_medium"] ?? "", utm_campaign: utm["utm_campaign"] ?? "",
     };
     const parsed = complianceCheckSchema.safeParse(payload);

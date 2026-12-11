@@ -22,6 +22,24 @@ export function organizationSchema(): JsonLd {
   };
 }
 
+/** Service schema for a service page. `area` is a city name, or "United States" for nationwide services. */
+export function serviceSchema(s: { name: string; description: string; path: string; serviceType: string; area: string; state?: string }): JsonLd {
+  const areaServed =
+    s.area === "United States"
+      ? { "@type": "Country", name: "United States" }
+      : { "@type": "City", name: s.area, ...(s.state ? { containedInPlace: { "@type": "State", name: s.state } } : {}) };
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: s.name,
+    serviceType: s.serviceType,
+    description: s.description,
+    url: abs(s.path),
+    provider: { "@type": "ProfessionalService", "@id": `${SITE.url}/#organization`, name: SITE.name, url: SITE.url },
+    areaServed,
+  };
+}
+
 export function breadcrumbSchema(items: { name: string; path: string }[]): JsonLd {
   return {
     "@context": "https://schema.org",

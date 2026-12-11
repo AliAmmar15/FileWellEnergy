@@ -23,7 +23,6 @@ export const LINKS = {
 export const NAV = [
   { to: "/how-it-works", label: "How It Works" },
   { to: "/pricing", label: "Pricing" },
-  { to: "/detroit-benchmarking-guide", label: "Detroit Guide" },
   { to: "/am-i-covered", label: "Am I Covered?" },
   { to: "/faq", label: "FAQ" },
 ] as const;

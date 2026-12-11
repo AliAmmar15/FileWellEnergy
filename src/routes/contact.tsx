@@ -3,12 +3,19 @@ import { CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { CtaBand, PageIntro } from "@/components/site/blocks";
-import { Field, Honeypot, inputClass } from "@/components/site/fields";
+import { Field, Honeypot, inputClass, Select } from "@/components/site/fields";
 import { contactSchema, submitContactMessage } from "@/lib/forms.functions";
+import { CITY_OPTIONS, parseCity, parseService, SERVICE_OPTIONS, type City, type Service } from "@/lib/services";
 import { SITE } from "@/lib/site";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: (s: Record<string, unknown>): { city?: string; service?: string } => {
+    const out: { city?: string; service?: string } = {};
+    if (typeof s["city"] === "string") out.city = s["city"].slice(0, 40);
+    if (typeof s["service"] === "string") out.service = s["service"].slice(0, 40);
+    return out;
+  },
   head: () =>
     seo({
       title: "Contact Lakeline Energy | Detroit Benchmarking",
@@ -21,11 +28,16 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
-  const [f, setF] = useState({ name: "", email: "", phone: "", message: "", website: "" });
+  const search = Route.useSearch();
+  const [f, setF] = useState<{ city: City; service: Service | ""; name: string; email: string; phone: string; message: string; website: string }>({
+    city: parseCity(search.city) ?? "Detroit",
+    service: parseService(search.service) ?? "",
+    name: "", email: "", phone: "", message: "", website: "",
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [serverError, setServerError] = useState("");
-  const set = (k: keyof typeof f) => (v: string) => setF((p) => ({ ...p, [k]: v }));
+  const set = (k: "name" | "email" | "phone" | "message" | "website") => (v: string) => setF((p) => ({ ...p, [k]: v }));
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,6 +88,14 @@ function Contact() {
         ) : (
           <form onSubmit={submit} noValidate className="relative grid gap-5 rounded-xl bg-card p-6 md:grid-cols-2 md:p-8">
             <Honeypot value={f.website} onChange={set("website")} />
+            <Field id="c-city" label="City" required error={errors["city"]}>
+              <select id="c-city" name="city" required className={inputClass} value={f.city} onChange={(e) => setF((p) => ({ ...p, city: e.target.value as City }))} {...a("city")}>
+                {CITY_OPTIONS.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </Field>
+            <Field id="c-service" label="Service">
+              <Select id="c-service" value={f.service} onChange={(v) => setF((p) => ({ ...p, service: v as Service | "" }))} options={[...SERVICE_OPTIONS]} />
+            </Field>
             <Field id="c-name" label="Name" required error={errors["name"]}>
               <input id="c-name" autoComplete="name" className={inputClass} value={f.name} onChange={(e) => set("name")(e.target.value)} {...a("name")} />
             </Field>

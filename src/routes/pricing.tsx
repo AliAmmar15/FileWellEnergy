@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CtaBand, FaqAccordion, PageIntro } from "@/components/site/blocks";
+import { CtaBand, FaqAccordion, PageIntro, PricingTiers } from "@/components/site/blocks";
 import { Photo } from "@/components/site/Photo";
 import { INCLUDED } from "@/components/site/content";
 import { estimatePortfolio, PRICING, usd } from "@/lib/rules";
@@ -81,15 +81,7 @@ function Pricing() {
             <p className="font-display text-[14px] font-bold uppercase tracking-wider text-primary">Annual benchmarking and filing</p>
             <h2 className="mt-3">The more buildings, the lower the rate</h2>
           </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {PRICING.tiers.map((t, i) => (
-              <div key={t.label} className={`rounded-xl p-8 text-center ${i === 0 ? "bg-primary text-primary-foreground" : "bg-card"}`}>
-                <p className="font-display text-lg font-bold">{t.label}</p>
-                <p className={`tnum mt-3 font-display text-6xl font-extrabold ${i === 0 ? "" : "text-primary"}`}>{usd(t.rate)}</p>
-                <p className={i === 0 ? "mt-2 text-primary-foreground/90" : "mt-2 text-muted-foreground"}>per building, per year</p>
-              </div>
-            ))}
-          </div>
+          <PricingTiers className="mt-12" />
         </div>
       </section>
 

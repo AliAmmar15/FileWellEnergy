@@ -12,15 +12,18 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AmICoveredRouteImport } from './routes/am-i-covered'
+import { Route as BostonBerdoReportingRouteImport } from './routes/boston-berdo-reporting'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DetroitBenchmarkingGuideRouteImport } from './routes/detroit-benchmarking-guide'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FreeCheckRouteImport } from './routes/free-check'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as NycLocalLaw84BenchmarkingRouteImport } from './routes/nyc-local-law-84-benchmarking'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as UtilityBillAuditRouteImport } from './routes/utility-bill-audit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,6 +38,11 @@ const AboutRoute = AboutRouteImport.update({
 const AmICoveredRoute = AmICoveredRouteImport.update({
   id: '/am-i-covered',
   path: '/am-i-covered',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BostonBerdoReportingRoute = BostonBerdoReportingRouteImport.update({
+  id: '/boston-berdo-reporting',
+  path: '/boston-berdo-reporting',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -63,6 +71,12 @@ const HowItWorksRoute = HowItWorksRouteImport.update({
   path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NycLocalLaw84BenchmarkingRoute =
+  NycLocalLaw84BenchmarkingRouteImport.update({
+    id: '/nyc-local-law-84-benchmarking',
+    path: '/nyc-local-law-84-benchmarking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -83,49 +97,63 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UtilityBillAuditRoute = UtilityBillAuditRouteImport.update({
+  id: '/utility-bill-audit',
+  path: '/utility-bill-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/am-i-covered': typeof AmICoveredRoute
+  '/boston-berdo-reporting': typeof BostonBerdoReportingRoute
   '/contact': typeof ContactRoute
   '/detroit-benchmarking-guide': typeof DetroitBenchmarkingGuideRoute
   '/faq': typeof FaqRoute
   '/free-check': typeof FreeCheckRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/nyc-local-law-84-benchmarking': typeof NycLocalLaw84BenchmarkingRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/utility-bill-audit': typeof UtilityBillAuditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/am-i-covered': typeof AmICoveredRoute
+  '/boston-berdo-reporting': typeof BostonBerdoReportingRoute
   '/contact': typeof ContactRoute
   '/detroit-benchmarking-guide': typeof DetroitBenchmarkingGuideRoute
   '/faq': typeof FaqRoute
   '/free-check': typeof FreeCheckRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/nyc-local-law-84-benchmarking': typeof NycLocalLaw84BenchmarkingRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/utility-bill-audit': typeof UtilityBillAuditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/am-i-covered': typeof AmICoveredRoute
+  '/boston-berdo-reporting': typeof BostonBerdoReportingRoute
   '/contact': typeof ContactRoute
   '/detroit-benchmarking-guide': typeof DetroitBenchmarkingGuideRoute
   '/faq': typeof FaqRoute
   '/free-check': typeof FreeCheckRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/nyc-local-law-84-benchmarking': typeof NycLocalLaw84BenchmarkingRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
+  '/utility-bill-audit': typeof UtilityBillAuditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -133,58 +161,70 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/am-i-covered'
+    | '/boston-berdo-reporting'
     | '/contact'
     | '/detroit-benchmarking-guide'
     | '/faq'
     | '/free-check'
     | '/how-it-works'
+    | '/nyc-local-law-84-benchmarking'
     | '/pricing'
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/utility-bill-audit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/am-i-covered'
+    | '/boston-berdo-reporting'
     | '/contact'
     | '/detroit-benchmarking-guide'
     | '/faq'
     | '/free-check'
     | '/how-it-works'
+    | '/nyc-local-law-84-benchmarking'
     | '/pricing'
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/utility-bill-audit'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/am-i-covered'
+    | '/boston-berdo-reporting'
     | '/contact'
     | '/detroit-benchmarking-guide'
     | '/faq'
     | '/free-check'
     | '/how-it-works'
+    | '/nyc-local-law-84-benchmarking'
     | '/pricing'
     | '/privacy'
     | '/sitemap.xml'
     | '/terms'
+    | '/utility-bill-audit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AmICoveredRoute: typeof AmICoveredRoute
+  BostonBerdoReportingRoute: typeof BostonBerdoReportingRoute
   ContactRoute: typeof ContactRoute
   DetroitBenchmarkingGuideRoute: typeof DetroitBenchmarkingGuideRoute
   FaqRoute: typeof FaqRoute
   FreeCheckRoute: typeof FreeCheckRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  NycLocalLaw84BenchmarkingRoute: typeof NycLocalLaw84BenchmarkingRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
+  UtilityBillAuditRoute: typeof UtilityBillAuditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -208,6 +248,13 @@ declare module '@tanstack/react-router' {
       path: '/am-i-covered'
       fullPath: '/am-i-covered'
       preLoaderRoute: typeof AmICoveredRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boston-berdo-reporting': {
+      id: '/boston-berdo-reporting'
+      path: '/boston-berdo-reporting'
+      fullPath: '/boston-berdo-reporting'
+      preLoaderRoute: typeof BostonBerdoReportingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -245,6 +292,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nyc-local-law-84-benchmarking': {
+      id: '/nyc-local-law-84-benchmarking'
+      path: '/nyc-local-law-84-benchmarking'
+      fullPath: '/nyc-local-law-84-benchmarking'
+      preLoaderRoute: typeof NycLocalLaw84BenchmarkingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -273,6 +327,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/utility-bill-audit': {
+      id: '/utility-bill-audit'
+      path: '/utility-bill-audit'
+      fullPath: '/utility-bill-audit'
+      preLoaderRoute: typeof UtilityBillAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -280,15 +341,18 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AmICoveredRoute: AmICoveredRoute,
+  BostonBerdoReportingRoute: BostonBerdoReportingRoute,
   ContactRoute: ContactRoute,
   DetroitBenchmarkingGuideRoute: DetroitBenchmarkingGuideRoute,
   FaqRoute: FaqRoute,
   FreeCheckRoute: FreeCheckRoute,
   HowItWorksRoute: HowItWorksRoute,
+  NycLocalLaw84BenchmarkingRoute: NycLocalLaw84BenchmarkingRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
+  UtilityBillAuditRoute: UtilityBillAuditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
