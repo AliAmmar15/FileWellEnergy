@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           addresses: string
           building_count: number
+          city: string | null
           company: string | null
           consent: boolean
           created_at: string
@@ -29,6 +30,7 @@ export type Database = {
           notes: string | null
           phone: string | null
           role: string | null
+          service: string | null
           source_page: string | null
           square_footage: string | null
           tenants_pay_utilities: string | null
@@ -39,6 +41,7 @@ export type Database = {
         Insert: {
           addresses: string
           building_count: number
+          city?: string | null
           company?: string | null
           consent?: boolean
           created_at?: string
@@ -50,6 +53,7 @@ export type Database = {
           notes?: string | null
           phone?: string | null
           role?: string | null
+          service?: string | null
           source_page?: string | null
           square_footage?: string | null
           tenants_pay_utilities?: string | null
@@ -60,6 +64,7 @@ export type Database = {
         Update: {
           addresses?: string
           building_count?: number
+          city?: string | null
           company?: string | null
           consent?: boolean
           created_at?: string
@@ -71,6 +76,7 @@ export type Database = {
           notes?: string | null
           phone?: string | null
           role?: string | null
+          service?: string | null
           source_page?: string | null
           square_footage?: string | null
           tenants_pay_utilities?: string | null
@@ -82,28 +88,34 @@ export type Database = {
       }
       contact_messages: {
         Row: {
+          city: string | null
           created_at: string
           email: string
           id: string
           message: string
           name: string
           phone: string | null
+          service: string | null
         }
         Insert: {
+          city?: string | null
           created_at?: string
           email: string
           id?: string
           message: string
           name: string
           phone?: string | null
+          service?: string | null
         }
         Update: {
+          city?: string | null
           created_at?: string
           email?: string
           id?: string
           message?: string
           name?: string
           phone?: string | null
+          service?: string | null
         }
         Relationships: []
       }

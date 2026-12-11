@@ -189,6 +189,7 @@ function Guide() {
           <S id="help" title="How Lakeline can help">
             <p>Lakeline handles benchmarking compliance in Detroit end to end: collecting 12 months of utility and water data, chasing tenant consent forms, setting up and cleaning up Portfolio Manager, running Portfolio Manager's data quality checks on every building, submitting to the City and sending you a one-page summary.</p>
             <p>Pricing is flat and per building — see <Link to="/pricing">our pricing</Link>. Start with a <Link to="/free-check">free compliance check</Link> and we'll tell you exactly where your building stands.</p>
+            <p>Since we already collect your utility bills for benchmarking, we can also check them for overcharges and billing errors. See our <Link to="/utility-bill-audit">utility bill audit</Link>: the review is free, and you pay nothing unless we recover money.</p>
             <h3>Official sources</h3>
             <ul>
               <li><a href={LINKS.cityBenchmarking} {...ext}>City of Detroit — Benchmarking</a></li>

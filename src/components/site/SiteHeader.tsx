@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { SERVICES_NAV } from "@/lib/services";
 import { NAV, SITE } from "@/lib/site";
 import { useDeadline } from "./Deadline";
 import { Logo } from "./Logo";
@@ -17,6 +20,20 @@ export function SiteHeader() {
         <Logo />
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-6">
+            <li>
+              <DropdownMenu modal={false}>
+                <DropdownMenuTrigger className="inline-flex min-h-11 items-center gap-1 font-display text-[13px] font-bold uppercase tracking-wide text-foreground hover:text-primary data-[state=open]:text-primary">
+                  Services <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="min-w-64 rounded-md p-1">
+                  {SERVICES_NAV.map((n) => (
+                    <DropdownMenuItem key={n.to} asChild className="min-h-11 cursor-pointer px-3 text-[15px] font-semibold">
+                      <Link to={n.to}>{n.label}</Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </li>
             {NAV.map((n) => (
               <li key={n.to}>
                 <Link
@@ -50,6 +67,16 @@ export function SiteHeader() {
       </div>
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-hairline lg:hidden">
+          <p className="container-page label-mono pt-4 text-muted-foreground">Services</p>
+          <ul className="container-page border-b border-hairline pb-2">
+            {SERVICES_NAV.map((n) => (
+              <li key={n.to} className="border-b border-hairline last:border-0">
+                <Link to={n.to} onClick={() => setOpen(false)} className="flex min-h-12 items-center text-lg font-semibold">
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
           <ul className="container-page py-2">
             {[...NAV, { to: "/contact", label: "Contact" } as const, { to: "/free-check", label: "Free compliance check" } as const].map((n) => (
               <li key={n.to} className="border-b border-hairline last:border-0">

@@ -11,6 +11,10 @@ export const PRICING = {
   depositShare: 0.5,
 };
 
+/** Utility bill audit fee: this share of whatever we recover. Nothing is owed if we recover nothing. Change it here only. */
+export const AUDIT_FEE_SHARE = 0.35;
+export const auditFeePercent = `${Math.round(AUDIT_FEE_SHARE * 100)}%`;
+
 export function perBuildingRate(buildings: number): number {
   if (buildings >= 20) return 600;
   if (buildings >= 5) return 675;
